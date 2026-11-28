@@ -1,0 +1,63 @@
+<mat-sidenav-container class="layout-container">
+
+  <mat-sidenav
+    #sidenav
+    mode="side"
+    opened
+    class="sidebar">
+
+    <a class="brand" routerLink="/dashboard" aria-label="WorkFlowX home">
+      <span class="brand-mark" aria-hidden="true">W</span>
+      <span class="brand-name">WorkFlow<span>X</span></span>
+    </a>
+
+    <div class="nav-label">Workspace</div>
+
+    <mat-nav-list>
+
+      <a mat-list-item routerLink="/dashboard" routerLinkActive="active" ariaCurrentWhenActive="page">
+        <span class="material-icons" matListItemIcon aria-hidden="true">space_dashboard</span>
+        <span matListItemTitle>Dashboard</span>
+      </a>
+
+      <a mat-list-item routerLink="/projects" routerLinkActive="active" ariaCurrentWhenActive="page">
+        <span class="material-icons" matListItemIcon aria-hidden="true">workspaces</span>
+        <span matListItemTitle>Projects</span>
+      </a>
+
+      <a mat-list-item routerLink="/tasks" routerLinkActive="active" ariaCurrentWhenActive="page">
+        <span class="material-icons" matListItemIcon aria-hidden="true">task_alt</span>
+        <span matListItemTitle>Tasks</span>
+      </a>
+
+    </mat-nav-list>
+
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+
+    <mat-toolbar>
+      <button
+        mat-icon-button
+        type="button"
+        aria-label="Toggle navigation"
+        (click)="sidenav.toggle()">
+        <span class="material-icons" aria-hidden="true">menu</span>
+      </button>
+
+      <span class="toolbar-title">Workspace</span>
+
+      <span class="spacer"></span>
+
+      <span class="profile-mark" aria-hidden="true">W</span>
+      <span class="profile-label">Team workspace</span>
+
+    </mat-toolbar>
+
+    <main class="content">
+      <router-outlet></router-outlet>
+    </main>
+
+  </mat-sidenav-content>
+
+</mat-sidenav-container>

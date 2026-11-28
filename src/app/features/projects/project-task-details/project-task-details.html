@@ -1,0 +1,475 @@
+<div class="task-details-page">
+
+  <!-- ================= BACK BUTTON ================= -->
+
+  <a
+    class="back-link"
+    [routerLink]="[
+      '/projects',
+      projectId()
+    ]">
+
+    ← Back to Project
+
+  </a>
+
+
+  <!-- ================= LOADING ================= -->
+
+  @if (loading()) {
+
+    <div class="loading-container">
+
+      Loading task details...
+
+    </div>
+
+  }
+
+
+  <!-- ================= ERROR ================= -->
+
+  @if (!loading() && errorMessage()) {
+
+    <div class="error-message">
+
+      {{ errorMessage() }}
+
+    </div>
+
+  }
+
+
+  <!-- ================= TASK DETAILS ================= -->
+
+  @if (!loading() && task()) {
+
+    <div class="task-details-card">
+
+
+      <!-- ================= HEADER ================= -->
+
+      <div class="task-header">
+
+        <div class="task-title-section">
+
+          <h1>
+
+            {{ task()!.title }}
+
+          </h1>
+
+
+          <span
+            class="task-status"
+            [class.todo]="task()!.status === 'Todo'"
+            [class.in-progress]="task()!.status === 'InProgress'"
+            [class.in-review]="task()!.status === 'InReview'"
+            [class.completed]="task()!.status === 'Completed'"
+            [class.blocked]="task()!.status === 'Blocked'">
+
+            {{ task()!.status }}
+
+          </span>
+
+        </div>
+
+
+        <!-- HEADER ACTIONS -->
+
+        <div class="task-actions">
+
+          <button
+            type="button"
+            class="edit-button"
+            [routerLink]="[
+              '/projects',
+              projectId(),
+              'tasks',
+              taskId(),
+              'edit'
+            ]">
+
+            Edit Task
+
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <!-- ================= DESCRIPTION ================= -->
+
+      <section class="task-section">
+
+        <h2>
+
+          Description
+
+        </h2>
+
+
+        <p class="task-description">
+
+          {{ task()!.description || 'No description provided.' }}
+
+        </p>
+
+      </section>
+
+
+      <!-- ================= TASK INFORMATION ================= -->
+
+      <section class="task-section">
+
+        <h2>
+
+          Task Information
+
+        </h2>
+
+
+        <div class="task-info-grid">
+
+
+          <!-- PRIORITY -->
+
+          <div class="info-item">
+
+            <span class="info-label">
+
+              Priority
+
+            </span>
+
+
+            <strong
+              class="priority"
+              [class.low]="task()!.priority === 'Low'"
+              [class.medium]="task()!.priority === 'Medium'"
+              [class.high]="task()!.priority === 'High'"
+              [class.critical]="task()!.priority === 'Critical'">
+
+              {{ task()!.priority }}
+
+            </strong>
+
+          </div>
+
+
+          <!-- STATUS -->
+
+          <div class="info-item">
+
+            <span class="info-label">
+
+              Status
+
+            </span>
+
+
+            <strong>
+
+              {{ task()!.status }}
+
+            </strong>
+
+          </div>
+
+
+          <!-- DUE DATE -->
+
+          <div class="info-item">
+
+            <span class="info-label">
+
+              Due Date
+
+            </span>
+
+
+            <strong>
+
+              @if (task()!.dueDate) {
+
+                {{ task()!.dueDate | date:'mediumDate' }}
+
+              } @else {
+
+                No due date
+
+              }
+
+            </strong>
+
+          </div>
+
+
+          <!-- ESTIMATED HOURS -->
+
+          <div class="info-item">
+
+            <span class="info-label">
+
+              Estimated Hours
+
+            </span>
+
+
+            <strong>
+
+              {{ task()!.estimatedHours }} hrs
+
+            </strong>
+
+          </div>
+
+
+          <!-- ACTUAL HOURS -->
+
+          <div class="info-item">
+
+            <span class="info-label">
+
+              Actual Hours
+
+            </span>
+
+
+            <strong>
+
+              {{ task()!.actualHours }} hrs
+
+            </strong>
+
+          </div>
+
+
+          <!-- ASSIGNED USER -->
+
+          <div class="info-item">
+
+            <span class="info-label">
+
+              Assigned To
+
+            </span>
+
+
+            <strong>
+
+              @if (task()!.assignedUserId) {
+
+                {{ task()!.assignedUserId }}
+
+              } @else {
+
+                Unassigned
+
+              }
+
+            </strong>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- ================= ASSIGNMENT ================= -->
+
+      <section class="task-section assignment-section">
+
+        <div class="section-header">
+
+          <div>
+
+            <h2>
+
+              Assignment
+
+            </h2>
+
+
+            <p>
+
+              Manage who is responsible for this task.
+
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <!-- CURRENT ASSIGNMENT -->
+
+        @if (task()!.assignedUserId) {
+
+          <div class="assignment-status assigned">
+
+            <div class="assignment-status-content">
+
+              <span class="assignment-status-label">
+
+                Currently Assigned
+
+              </span>
+
+
+              <strong>
+
+                {{ task()!.assignedUserId }}
+
+              </strong>
+
+            </div>
+
+          </div>
+
+        } @else {
+
+          <div class="assignment-status unassigned">
+
+            This task is currently not assigned to anyone.
+
+          </div>
+
+        }
+
+
+        <!-- ASSIGN USER -->
+
+        <div class="assignment-form">
+
+          <div class="assignment-input">
+
+            <label for="userId">
+
+              User ID
+
+            </label>
+
+
+            <input
+              id="userId"
+              type="text"
+              [value]="assignedUserId()"
+              (input)="
+                assignedUserId.set(
+                  $any($event.target).value
+                )
+              "
+              placeholder="Enter user ID" />
+
+          </div>
+
+
+          <button
+            type="button"
+            class="assign-button"
+            [disabled]="
+              assigning() ||
+              !assignedUserId().trim()
+            "
+            (click)="assignTask()">
+
+            @if (assigning()) {
+
+              Assigning...
+
+            } @else {
+
+              Assign Task
+
+            }
+
+          </button>
+
+        </div>
+
+
+        <!-- UNASSIGN -->
+
+        @if (task()!.assignedUserId) {
+
+          <button
+            type="button"
+            class="unassign-button"
+            [disabled]="assigning()"
+            (click)="unassignTask()">
+
+            @if (assigning()) {
+
+              Processing...
+
+            } @else {
+
+              Unassign Task
+
+            }
+
+          </button>
+
+        }
+
+
+        <!-- ASSIGNMENT MESSAGE -->
+
+        @if (assignmentMessage()) {
+
+          <div class="assignment-message">
+
+            {{ assignmentMessage() }}
+
+          </div>
+
+        }
+
+      </section>
+
+
+      <!-- ================= FOOTER ACTIONS ================= -->
+
+      <div class="task-footer-actions">
+
+        <a
+          class="secondary-button"
+          [routerLink]="[
+            '/projects',
+            projectId()
+          ]">
+
+          Back to Project
+
+        </a>
+
+
+        <button
+          type="button"
+          class="danger-button"
+          [disabled]="deleting()"
+          (click)="deleteTask()">
+
+          @if (deleting()) {
+
+            Deleting...
+
+          } @else {
+
+            Delete Task
+
+          }
+
+        </button>
+
+      </div>
+
+
+    </div>
+
+  }
+
+</div>

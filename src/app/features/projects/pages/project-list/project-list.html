@@ -1,0 +1,190 @@
+
+<div class="project-page">
+
+  <!-- PAGE HEADER -->
+  <header class="page-header">
+    <div class="page-title">
+      <div class="breadcrumb">
+        <span>WorkFlowX</span>
+        <span class="breadcrumb-separator">/</span>
+        <span class="breadcrumb-current">Projects</span>
+      </div>
+
+      <h1>Projects</h1>
+      <p>Browse, manage, and access your team projects.</p>
+    </div>
+
+    <a routerLink="/projects/create" class="create-button">
+      <span class="create-icon">+</span>
+      New project
+    </a>
+  </header>
+
+  <!-- WORKSPACE TABS -->
+  <nav class="workspace-tabs" aria-label="Project views">
+    <a class="workspace-tab active" routerLink="/projects">
+      <span class="tab-icon">▦</span>
+      Projects
+      <span class="tab-count">{{ totalRecords() }}</span>
+    </a>
+  </nav>
+
+  <!-- PROJECT CONTENT -->
+  <section class="projects-workspace">
+
+    <!-- TOOLBAR -->
+    <div class="projects-toolbar">
+      <div class="toolbar-heading">
+        <h2>All projects</h2>
+        <span class="toolbar-count">{{ totalRecords() }} projects</span>
+      </div>
+
+      <div class="toolbar-actions">
+        <span class="view-mode active" aria-label="List view" title="List view">
+          <span aria-hidden="true">☷</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- LOADING -->
+    @if (loading()) {
+      <div class="state-message loading-state">
+        <span class="spinner"></span>
+        <span>Loading projects...</span>
+      </div>
+    }
+
+    <!-- ERROR -->
+    @if (!loading() && errorMessage()) {
+      <div class="error-message" role="alert">
+        <span class="error-icon">!</span>
+        <div>
+          <strong>Unable to load projects</strong>
+          <p>{{ errorMessage() }}</p>
+        </div>
+      </div>
+    }
+
+    <!-- EMPTY STATE -->
+    @if (!loading() && !errorMessage() && projects().length === 0) {
+      <div class="empty-state">
+        <div class="empty-icon">▦</div>
+        <h3>No projects yet</h3>
+        <p>Create a project to organize tasks and collaborate with your team.</p>
+
+        <a routerLink="/projects/create" class="create-button">
+          <span class="create-icon">+</span>
+          Create your first project
+        </a>
+      </div>
+    }
+
+    <!-- PROJECT LIST -->
+    @if (!loading() && !errorMessage() && projects().length > 0) {
+
+      <div class="project-table-wrapper">
+        <table class="project-table">
+          <thead>
+            <tr>
+              <th class="project-column">PROJECT</th>
+              <th class="description-column">DESCRIPTION</th>
+              <th class="status-column">STATUS</th>
+              <th class="action-column"> </th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (project of projects(); track project.id) {
+              <tr>
+                <td class="project-cell">
+                  <div class="project-identity">
+                    <div class="project-avatar">
+                      {{ project.name.charAt(0).toUpperCase() }}
+                    </div>
+
+                    <div class="project-name-container">
+                      <a
+                        class="project-name"
+                        [routerLink]="['/projects', project.id]">
+                        {{ project.name }}
+                      </a>
+                      <span class="project-id-label">
+                        Project workspace
+                      </span>
+                    </div>
+                  </div>
+                </td>
+
+                <td class="description-cell">
+                  <span class="project-description">
+                    {{ project.description || 'No description provided' }}
+                  </span>
+                </td>
+
+                <td class="status-cell">
+                  <span
+                    class="status"
+                    [class.active]="project.status === 'Active'"
+                    [class.completed]="project.status === 'Completed'"
+                    [class.cancelled]="project.status === 'Cancelled'">
+
+                    <span class="status-dot"></span>
+                    {{ project.status }}
+                  </span>
+                </td>
+
+                <td class="action-cell">
+                  <a
+                    class="open-project"
+                    [routerLink]="['/projects', project.id]"
+                    [attr.aria-label]="'Open project ' + project.name"
+                    title="Open project">
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <!-- PAGINATION -->
+      <footer class="pagination-footer">
+
+        <div class="record-count">
+          Showing
+          <strong>{{ projects().length }}</strong>
+          of
+          <strong>{{ totalRecords() }}</strong>
+          projects
+        </div>
+
+        <div class="pagination">
+          <button
+            type="button"
+            class="pagination-button"
+            (click)="previousPage()"
+            [disabled]="pageNumber() === 1">
+            ← Previous
+          </button>
+
+          <span class="page-indicator">
+            Page <strong>{{ pageNumber() }}</strong>
+            of <strong>{{ totalPages() }}</strong>
+          </span>
+
+          <button
+            type="button"
+            class="pagination-button"
+            (click)="nextPage()"
+            [disabled]="pageNumber() >= totalPages()">
+            Next →
+          </button>
+        </div>
+
+      </footer>
+    }
+
+  </section>
+
+</div>

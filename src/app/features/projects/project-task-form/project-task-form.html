@@ -1,0 +1,396 @@
+<div class="task-form-page">
+
+  <!-- =========================================
+       HEADER
+  ========================================== -->
+
+  <div class="form-header">
+
+    <a
+      class="back-link"
+      [routerLink]="[
+        '/projects',
+        projectId
+      ]">
+
+      ← Back to Project
+
+    </a>
+
+
+    <h2>
+
+      @if (isEditMode()) {
+
+        Edit Task
+
+      } @else {
+
+        Create Task
+
+      }
+
+    </h2>
+
+
+    <p>
+
+      @if (isEditMode()) {
+
+        Update the task details below.
+
+      } @else {
+
+        Add a new task to this project.
+
+      }
+
+    </p>
+
+  </div>
+
+
+  <!-- =========================================
+       PROJECT NAME
+  ========================================== -->
+
+  @if (loadingProject()) {
+
+    <div class="project-name-card">
+
+      <span class="project-name-label">
+        Project
+      </span>
+
+      <span class="loading-text">
+        Loading project...
+      </span>
+
+    </div>
+
+  } @else if (projectName()) {
+
+    <div class="project-name-card">
+
+      <span class="project-name-label">
+        Project
+      </span>
+
+      <strong class="project-name">
+
+        {{ projectName() }}
+
+      </strong>
+
+    </div>
+
+  }
+
+
+  <!-- =========================================
+       ERROR
+  ========================================== -->
+
+  @if (errorMessage()) {
+
+    <div class="form-error">
+
+      {{ errorMessage() }}
+
+    </div>
+
+  }
+
+
+  <!-- =========================================
+       LOADING TASK
+  ========================================== -->
+
+  @if (loadingTask()) {
+
+    <div class="loading-container">
+
+      <div class="spinner"></div>
+
+      <p>
+        Loading task...
+      </p>
+
+    </div>
+
+  }
+
+
+  <!-- =========================================
+       FORM
+  ========================================== -->
+
+  @if (!loadingTask()) {
+
+    <form
+      [formGroup]="taskForm"
+      (ngSubmit)="onSubmit()">
+
+
+      <!-- =====================================
+           TITLE
+      ====================================== -->
+
+      <div class="form-group">
+
+        <label for="title">
+
+          Task Title
+
+        </label>
+
+
+        <input
+          id="title"
+          type="text"
+          formControlName="title"
+          placeholder="Enter task title" />
+
+
+        @if (
+          taskForm.controls.title.touched &&
+          taskForm.controls.title.invalid
+        ) {
+
+          <span class="error">
+
+            @if (
+              taskForm.controls
+                .title.errors?.['required']
+            ) {
+
+              Task title is required.
+
+            }
+
+
+            @if (
+              taskForm.controls
+                .title.errors?.['minlength']
+            ) {
+
+              Task title must be at least
+              3 characters.
+
+            }
+
+          </span>
+
+        }
+
+      </div>
+
+
+      <!-- =====================================
+           DESCRIPTION
+      ====================================== -->
+
+      <div class="form-group">
+
+        <label for="description">
+
+          Description
+
+        </label>
+
+
+        <textarea
+          id="description"
+          formControlName="description"
+          placeholder="Enter task description">
+        </textarea>
+
+
+        @if (
+          taskForm.controls.description.touched &&
+          taskForm.controls.description.invalid
+        ) {
+
+          <span class="error">
+
+            Description is required.
+
+          </span>
+
+        }
+
+      </div>
+
+
+      <!-- =====================================
+           PRIORITY
+      ====================================== -->
+
+      <div class="form-group">
+
+        <label for="taskPriority">
+
+          Priority
+
+        </label>
+
+
+        <select
+          id="taskPriority"
+          formControlName="taskPriority">
+
+
+          @for (
+            priority of priorities;
+            track priority
+          ) {
+
+            <option [value]="priority">
+
+              {{ priority }}
+
+            </option>
+
+          }
+
+        </select>
+
+      </div>
+
+
+      <!-- =====================================
+           STATUS
+           
+           ONLY EDIT MODE
+      ====================================== -->
+
+      @if (isEditMode()) {
+
+        <div class="form-group">
+
+          <label for="status">
+
+            Status
+
+          </label>
+
+
+          <select
+            id="status"
+            formControlName="status">
+
+
+            @for (
+              status of statuses;
+              track status
+            ) {
+
+              <option [value]="status">
+
+                {{ status }}
+
+              </option>
+
+            }
+
+          </select>
+
+
+          <small class="field-hint">
+
+            Update the current status of the task.
+
+          </small>
+
+        </div>
+
+      }
+
+
+      <!-- =====================================
+           DUE DATE
+      ====================================== -->
+
+      <div class="form-group">
+
+        <label for="dueTime">
+
+          Due Date
+
+        </label>
+
+
+        <input
+          id="dueTime"
+          type="datetime-local"
+          formControlName="dueTime" />
+
+      </div>
+
+
+      <!-- =====================================
+           ACTIONS
+      ====================================== -->
+
+      <div class="form-actions">
+
+
+        <!-- CANCEL -->
+
+        <button
+          type="button"
+          class="cancel-button"
+          [disabled]="submitting()"
+          (click)="cancel()">
+
+          Cancel
+
+        </button>
+
+
+        <!-- SUBMIT -->
+
+        <button
+          type="submit"
+          class="submit-button"
+          [disabled]="
+            taskForm.invalid ||
+            submitting()
+          ">
+
+
+          @if (submitting()) {
+
+            @if (isEditMode()) {
+
+              Updating...
+
+            } @else {
+
+              Creating...
+
+            }
+
+          } @else {
+
+            @if (isEditMode()) {
+
+              Update Task
+
+            } @else {
+
+              Create Task
+
+            }
+
+          }
+
+        </button>
+
+      </div>
+
+    </form>
+
+  }
+
+</div>

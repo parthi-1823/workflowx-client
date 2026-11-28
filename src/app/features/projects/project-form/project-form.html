@@ -1,0 +1,316 @@
+<form [formGroup]="projectForm" (ngSubmit)="submit()">
+
+  <!-- ================= PROJECT DETAILS ================= -->
+
+  <h2>Create Project</h2>
+
+  <!-- Project Name -->
+  <div>
+    <label for="name">Name</label>
+
+    <input
+      id="name"
+      type="text"
+      formControlName="name"
+      placeholder="Enter project name"
+    />
+
+    @if (
+      projectForm.get('name')?.touched &&
+      projectForm.get('name')?.hasError('required')
+    ) {
+      <small>Project name is required</small>
+    }
+
+    @if (
+      projectForm.get('name')?.touched &&
+      projectForm.get('name')?.hasError('minlength')
+    ) {
+      <small>
+        Project name must contain at least 3 characters
+      </small>
+    }
+  </div>
+
+
+  <!-- Project Description -->
+  <div>
+    <label for="description">Description</label>
+
+    <textarea
+      id="description"
+      formControlName="description"
+      placeholder="Enter project description">
+    </textarea>
+
+    @if (
+      projectForm.get('description')?.touched &&
+      projectForm.get('description')?.hasError('required')
+    ) {
+      <small>Description is required</small>
+    }
+  </div>
+
+  <!--Project Status-->
+  <div>
+    <label for="projectStatus">Project Status</label>
+
+    <select formControlName="projectStatus">
+        <option value="Active">Active</option>
+        <option value="Completed">Completed</option>
+        <option value="Cancelled">Cancelled</option>
+    </select>
+
+    @if (
+      projectForm.get('projectStatus')?.touched &&
+      projectForm.get('projectStatus')?.hasError('required')
+    ) {
+      <small>Project Status is required</small>
+    }
+
+    @if (
+      projectForm.get('projectStatus')?.touched &&
+      projectForm.get('projectStatus')?.hasError('minlength')
+    ) {
+      <small>
+        Project status must contain at least 3 characters
+      </small>
+    }
+  </div>
+
+
+  <!-- ================= PROJECT MEMBERS ================= -->
+
+  <h3>Project Members</h3>
+
+  <div formArrayName="members">
+
+    @for (member of members.controls; track $index) {
+
+      <div [formGroupName]="$index">
+
+        <h4>Member {{ $index + 1 }}</h4>
+
+
+        <!-- User ID -->
+        <div>
+          <label for="userId-{{$index}}">
+            User ID
+          </label>
+
+          <input
+            id="userId-{{$index}}"
+            type="text"
+            formControlName="userId"
+            placeholder="Enter User ID"
+          />
+
+          @if (
+            member.get('userId')?.touched &&
+            member.get('userId')?.hasError('required')
+          ) {
+            <small>User ID is required</small>
+          }
+        </div>
+
+
+        <!-- Role -->
+        <div>
+          <label for="role-{{$index}}">
+            Role
+          </label>
+
+          <select
+            id="role-{{$index}}"
+            formControlName="role">
+
+            <option value="Member">
+              Member
+            </option>
+
+            <option value="Owner">
+              Owner
+            </option>
+
+            <option value="Lead">
+              Lead
+            </option>
+
+            <option value="Reviewer">
+              Reviewer
+            </option>
+
+            <option value="Tester">
+              Tester
+            </option>
+
+          </select>
+
+          @if (
+            member.get('role')?.touched &&
+            member.get('role')?.hasError('required')
+          ) {
+            <small>Role is required</small>
+          }
+        </div>
+
+
+        <!-- Remove Member -->
+        <button
+          type="button"
+          (click)="removeMember($index)">
+          Remove Member
+        </button>
+
+      </div>
+
+    }
+
+  </div>
+
+
+  <!-- Add Member -->
+  <button
+    type="button"
+    (click)="addMember()">
+    + Add Member
+  </button>
+
+
+  <!-- ================= PROJECT TASKS ================= -->
+
+  <h3>Project Tasks</h3>
+
+  <div formArrayName="tasks">
+
+    @for (task of tasks.controls; track $index) {
+
+      <div [formGroupName]="$index">
+
+        <h4>Task {{ $index + 1 }}</h4>
+
+
+        <!-- Task Title -->
+        <div>
+          <label for="task-title-{{$index}}">
+            Title
+          </label>
+
+          <input
+            id="task-title-{{$index}}"
+            type="text"
+            formControlName="title"
+            placeholder="Task title"
+          />
+
+          @if (
+            task.get('title')?.touched &&
+            task.get('title')?.hasError('required')
+          ) {
+            <small>Task title is required</small>
+          }
+
+          @if (
+            task.get('title')?.touched &&
+            task.get('title')?.hasError('minlength')
+          ) {
+            <small>
+              Task title must contain at least 3 characters
+            </small>
+          }
+        </div>
+
+
+        <!-- Task Description -->
+        <div>
+          <label for="task-description-{{$index}}">
+            Description
+          </label>
+
+          <textarea
+            id="task-description-{{$index}}"
+            formControlName="description"
+            placeholder="Task description">
+          </textarea>
+        </div>
+
+
+        <!-- Priority -->
+        <div>
+          <label for="priority-{{$index}}">
+            Priority
+          </label>
+
+          <select
+            id="priority-{{$index}}"
+            formControlName="priority">
+
+            <option value="Low">
+              Low
+            </option>
+
+            <option value="Medium">
+              Medium
+            </option>
+
+            <option value="High">
+              High
+            </option>
+
+          </select>
+
+          @if (
+            task.get('priority')?.touched &&
+            task.get('priority')?.hasError('required')
+          ) {
+            <small>Priority is required</small>
+          }
+        </div>
+
+
+        <!-- Due Date -->
+        <div>
+          <label for="dueDate-{{$index}}">
+            Due Date
+          </label>
+
+          <input
+            id="dueDate-{{$index}}"
+            type="date"
+            formControlName="dueDate"
+          />
+        </div>
+
+
+        <!-- Remove Task -->
+        <button
+          type="button"
+          (click)="removeTask($index)">
+          Remove Task
+        </button>
+
+      </div>
+
+    }
+
+  </div>
+
+
+  <!-- Add Task -->
+  <button
+    type="button"
+    (click)="addTask()">
+    + Add Task
+  </button>
+
+
+  <!-- ================= SUBMIT ================= -->
+
+  <br />
+  <br />
+
+  <button type="submit">
+    Create Project
+  </button>
+
+</form>

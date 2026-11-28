@@ -1,0 +1,523 @@
+/* ================= PAGE ================= */
+
+.task-form-page {
+
+  width: 100%;
+
+  max-width: 800px;
+
+  margin: 0 auto;
+
+  padding: 32px 24px 60px;
+
+  box-sizing: border-box;
+}
+
+
+/* ================= FORM HEADER ================= */
+
+.form-header {
+
+  margin-bottom: 24px;
+
+}
+
+
+.back-link {
+
+  display: inline-block;
+
+  margin-bottom: 18px;
+
+  color: #60736e;
+
+  font-size: 14px;
+
+  font-weight: 500;
+
+  text-decoration: none;
+
+  transition: color 0.2s ease;
+
+}
+
+
+.back-link:hover {
+
+  color: #087e75;
+
+}
+
+
+.form-header h2 {
+
+  margin: 0 0 8px;
+
+  color: #19332f;
+
+  font-size: 30px;
+
+  font-weight: 700;
+
+}
+
+
+.form-header p {
+
+  margin: 0;
+
+  color: #60736e;
+
+  font-size: 15px;
+
+}
+
+
+/* ================= PROJECT NAME CARD ================= */
+
+.project-name-card {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 6px;
+
+  margin-bottom: 24px;
+
+  padding: 16px 20px;
+
+  background: #e4f2ef;
+
+  border: 1px solid #b7d9d1;
+
+  border-radius: 10px;
+
+}
+
+
+.project-name-label {
+
+  color: #60736e;
+
+  font-size: 12px;
+
+  font-weight: 600;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.05em;
+
+}
+
+
+.project-name {
+
+  color: #06665f;
+
+  font-size: 18px;
+
+  font-weight: 700;
+
+}
+
+
+.loading-text {
+
+  color: #60736e;
+
+  font-size: 14px;
+
+}
+
+
+/* ================= FORM ERROR ================= */
+
+.form-error {
+
+  margin-bottom: 20px;
+
+  padding: 14px 16px;
+
+  color: #b91c1c;
+
+  font-size: 14px;
+
+  background: #fef2f2;
+
+  border: 1px solid #fecaca;
+
+  border-radius: 8px;
+
+}
+
+
+/* ================= LOADING ================= */
+
+.loading-container {
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  padding: 60px 20px;
+
+  color: #60736e;
+
+}
+
+
+.spinner {
+
+  width: 30px;
+
+  height: 30px;
+
+  margin-bottom: 12px;
+
+  border: 3px solid #dce7e3;
+
+  border-top-color: #087e75;
+
+  border-radius: 50%;
+
+  animation: spin 0.8s linear infinite;
+
+}
+
+
+@keyframes spin {
+
+  to {
+
+    transform: rotate(360deg);
+
+  }
+
+}
+
+
+/* ================= FORM ================= */
+
+.task-form-page form {
+
+  padding: 30px;
+
+  background: #ffffff;
+
+  border: 1px solid #dce7e3;
+
+  border-radius: 14px;
+
+  box-shadow:
+    0 8px 24px rgba(15, 23, 42, 0.06);
+
+}
+
+
+/* ================= FORM GROUP ================= */
+
+.form-group {
+
+  display: flex;
+
+  flex-direction: column;
+
+  margin-bottom: 22px;
+
+}
+
+
+.form-group label {
+
+  margin-bottom: 8px;
+
+  color: #314d48;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+}
+
+
+/* ================= INPUTS ================= */
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+
+  width: 100%;
+
+  box-sizing: border-box;
+
+  padding: 12px 14px;
+
+  color: #19332f;
+
+  font-family: inherit;
+
+  font-size: 14px;
+
+  background: #ffffff;
+
+  border: 1px solid #dce7e3;
+
+  border-radius: 8px;
+
+  outline: none;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+
+}
+
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+
+  color: #91a29d;
+
+}
+
+
+/* ================= INPUT FOCUS ================= */
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+
+  border-color: #087e75;
+
+  box-shadow:
+    0 0 0 3px rgba(37, 99, 235, 0.12);
+
+}
+
+
+/* ================= TEXTAREA ================= */
+
+.form-group textarea {
+
+  min-height: 130px;
+
+  resize: vertical;
+
+  line-height: 1.5;
+
+}
+
+
+/* ================= SELECT ================= */
+
+.form-group select {
+
+  cursor: pointer;
+
+}
+
+
+/* ================= DATE INPUT ================= */
+
+.form-group input[type="datetime-local"] {
+
+  cursor: pointer;
+
+}
+
+
+/* ================= VALIDATION ERROR ================= */
+
+.error {
+
+  display: block;
+
+  margin-top: 7px;
+
+  color: #dc2626;
+
+  font-size: 13px;
+
+}
+
+
+/* ================= FIELD HINT ================= */
+
+.field-hint {
+
+  margin-top: 7px;
+
+  color: #60736e;
+
+  font-size: 12px;
+
+}
+
+
+/* ================= FORM ACTIONS ================= */
+
+.form-actions {
+
+  display: flex;
+
+  justify-content: flex-end;
+
+  align-items: center;
+
+  gap: 12px;
+
+  margin-top: 30px;
+
+  padding-top: 22px;
+
+  border-top: 1px solid #dce7e3;
+
+}
+
+
+/* ================= BUTTONS ================= */
+
+.form-actions button {
+
+  min-width: 110px;
+
+  padding: 11px 20px;
+
+  border-radius: 8px;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.15s ease,
+    opacity 0.2s ease;
+
+}
+
+
+/* ================= CANCEL BUTTON ================= */
+
+.cancel-button {
+
+  color: #506964;
+
+  background: #ffffff;
+
+  border: 1px solid #dce7e3;
+
+}
+
+
+.cancel-button:hover:not(:disabled) {
+
+  background: #f7fbf9;
+
+  border-color: #91a29d;
+
+}
+
+
+/* ================= SUBMIT BUTTON ================= */
+
+.submit-button {
+
+  color: #ffffff;
+
+  background: #087e75;
+
+  border: 1px solid #087e75;
+
+}
+
+
+.submit-button:hover:not(:disabled) {
+
+  background: #06665f;
+
+  border-color: #06665f;
+
+  transform: translateY(-1px);
+
+}
+
+
+/* ================= BUTTON DISABLED ================= */
+
+.form-actions button:disabled {
+
+  opacity: 0.6;
+
+  cursor: not-allowed;
+
+  transform: none;
+
+}
+
+
+/* ================= TABLET ================= */
+
+@media (max-width: 768px) {
+
+  .task-form-page {
+
+    max-width: 100%;
+
+    padding: 28px 20px 50px;
+
+  }
+
+}
+
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 600px) {
+
+  .task-form-page {
+
+    padding: 20px 16px 40px;
+
+  }
+
+
+  .form-header h2 {
+
+    font-size: 26px;
+
+  }
+
+
+  .task-form-page form {
+
+    padding: 20px;
+
+  }
+
+
+  .form-actions {
+
+    flex-direction: column-reverse;
+
+    align-items: stretch;
+
+  }
+
+
+  .form-actions button {
+
+    width: 100%;
+
+  }
+
+}

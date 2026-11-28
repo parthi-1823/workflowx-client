@@ -1,0 +1,173 @@
+
+<div class="task-board-page">
+  <header class="board-header">
+    <div>
+      <h2>Project Task Board</h2>
+      <p>Drag tasks between columns to update their status.</p>
+    </div>
+
+    <div class="board-actions">
+      <a [routerLink]="['/projects', projectId(), 'tasks']">
+        List View
+      </a>
+      <span class="active">Board View</span>
+    </div>
+  </header>
+
+  @if (errorMessage()) {
+    <div class="error-message" role="alert">
+      {{ errorMessage() }}
+      <button type="button" (click)="loadTasks()">
+        Retry
+      </button>
+    </div>
+  }
+
+  @if (updateError()) {
+    <div class="error-message" role="alert">
+      {{ updateError() }}
+    </div>
+  }
+
+  @if (assignmentError()) {
+    <div class="error-message" role="alert">
+      {{ assignmentError() }}
+      <button type="button" (click)="loadMembers()">
+        Retry members
+      </button>
+    </div>
+  }
+
+  @if (loading()) {
+    <p class="loading-message">Loading tasks...</p>
+  } @else {
+    <div class="board-columns">
+      @for (column of columns; track column.status) {
+        <section
+          class="board-column"
+          (dragover)="onDragOver($event)"
+          (drop)="onDrop($event, column.status)"
+        >
+          <div class="column-header">
+            <div>
+              <h3>{{ column.title }}</h3>
+              <p>{{ column.description }}</p>
+            </div>
+
+            <span class="task-count">
+              {{ tasksFor(column.status).length }}
+            </span>
+          </div>
+
+          <div class="column-content">
+            @for (task of tasksFor(column.status); track task.id) {
+              <article
+                class="task-card"
+                [class.is-dragging]="draggingTaskId() === task.id"
+                [class.is-overdue]="isOverdue(task)"
+                [attr.draggable]="
+                  !updatingTaskId() && !assigningTaskId()
+                "
+                (dragstart)="onDragStart($event, task)"
+                (dragend)="onDragEnd()"
+              >
+                <div class="task-card-header">
+                  <span
+                    class="priority-badge"
+                    [class.priority-high]="task.priority === 'High'"
+                    [class.priority-medium]="task.priority === 'Medium'"
+                    [class.priority-low]="task.priority === 'Low'"
+                  >
+                    {{ priorityLabel(task.priority) }}
+                  </span>
+
+                  <a
+                    [routerLink]="[
+                      '/projects',
+                      projectId(),
+                      'tasks',
+                      task.id
+                    ]"
+                    (click)="$event.stopPropagation()"
+                  >
+                    Details
+                  </a>
+                </div>
+
+                <h4>{{ task.title }}</h4>
+
+                @if (task.description) {
+                  <p class="task-description">
+                    {{ task.description }}
+                  </p>
+                }
+
+                <div class="task-meta">
+                  <span>Due date:</span>
+
+                  <span [class.overdue-text]="isOverdue(task)">
+                    {{
+                      task.dueDate
+                        ? (task.dueDate | date:'mediumDate')
+                        : 'Not set'
+                    }}
+                  </span>
+                </div>
+
+                <div class="assignee-section">
+                  <label [for]="'assignee-' + task.id">
+                    Assignee
+                  </label>
+
+                  <select
+  class="assignee-select"
+  [id]="'assignee-' + task.id"
+  [ngModel]="selectedAssigneeId(task)"
+  (ngModelChange)="onAssigneeChange(task, $event)"
+  [disabled]="
+    membersLoading() ||
+    assigningTaskId() === task.id ||
+    !!updatingTaskId()
+  "
+>
+  <option value="">Unassigned</option>
+
+  @for (member of members(); track member.userId) {
+    <option [value]="member.userId">
+      {{ member.fullName }}
+    </option>
+  }
+
+  @if (
+    task.assignedUserId &&
+    !membersLoading() &&
+    !members().some(
+      member =>
+        member.userId.trim().toLowerCase() ===
+        task.assignedUserId!.trim().toLowerCase()
+    )
+  ) {
+    <option [value]="task.assignedUserId">
+      {{ memberName(task.assignedUserId) }}
+    </option>
+  }
+</select>
+
+                  @if (membersLoading()) {
+                    <small>Loading members...</small>
+                  }
+
+                  @if (assigningTaskId() === task.id) {
+                    <small>Saving assignment...</small>
+                  }
+                </div>
+              </article>
+            } @empty {
+              <p class="empty-column">No tasks</p>
+            }
+          </div>
+        </section>
+      }
+    </div>
+  }
+</div>

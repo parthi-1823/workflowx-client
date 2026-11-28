@@ -1,0 +1,194 @@
+form {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 30px;
+  background: #ffffff;
+  border: 1px solid #dce7e3;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* =========================
+   HEADINGS
+========================= */
+
+h2 {
+  margin: 0 0 25px;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+h3 {
+  margin-top: 35px;
+  margin-bottom: 15px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #dce7e3;
+  font-size: 20px;
+}
+
+h4 {
+  margin: 0 0 15px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+/* =========================
+   FORM FIELDS
+========================= */
+
+form > div {
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  margin-bottom: 7px;
+  font-weight: 500;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid #dce7e3;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+  background: #fff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: #087e75;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+/* =========================
+   VALIDATION
+========================= */
+
+small {
+  display: block;
+  margin-top: 5px;
+  font-size: 13px;
+  color: #dc2626;
+}
+
+/* =========================
+   MEMBERS
+========================= */
+
+[formArrayName="members"] {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+[formArrayName="members"] > div {
+  padding: 20px;
+  border: 1px solid #dce7e3;
+  border-radius: 8px;
+  background: #f7fbf9;
+}
+
+[formArrayName="members"] > div > div {
+  margin-bottom: 15px;
+}
+
+/* =========================
+   TASKS
+========================= */
+
+[formArrayName="tasks"] {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+[formArrayName="tasks"] > div {
+  padding: 20px;
+  border: 1px solid #dce7e3;
+  border-radius: 8px;
+  background: #f7fbf9;
+}
+
+[formArrayName="tasks"] > div > div {
+  margin-bottom: 15px;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+button {
+  padding: 9px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+/* Add buttons */
+
+button[type="button"] {
+  background: #dce7e3;
+  color: #19332f;
+}
+
+/* Remove buttons */
+
+[formArrayName="members"] button,
+[formArrayName="tasks"] button {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* Create Project */
+
+button[type="submit"] {
+  margin-top: 20px;
+  padding: 12px 22px;
+  background: #087e75;
+  color: white;
+  font-size: 15px;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+  form {
+    margin: 15px;
+    padding: 20px;
+  }
+
+  h2 {
+    font-size: 24px;
+  }
+
+  h3 {
+    font-size: 18px;
+  }
+}

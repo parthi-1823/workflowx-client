@@ -1,0 +1,264 @@
+:host {
+	display: block;
+	min-width: 0;
+}
+
+.dashboard-page {
+	max-width: 1180px;
+	margin: 0 auto;
+}
+
+.page-heading {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 24px;
+	margin-bottom: 28px;
+}
+
+.eyebrow,
+.panel-kicker {
+	color: var(--app-primary);
+	font-size: 10px;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+}
+
+.page-heading h1 {
+	margin: 8px 0 0;
+	color: var(--app-ink);
+	font-size: 30px;
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+.page-heading p {
+	margin: 9px 0 0;
+	color: var(--app-muted);
+	font-size: 14px;
+}
+
+.sign-out-button,
+.primary-action,
+.secondary-action {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 9px;
+	min-height: 42px;
+	padding: 0 15px;
+	border: 1px solid var(--app-border);
+	border-radius: 6px;
+	background: var(--app-surface);
+	color: var(--app-ink);
+	font-size: 13px;
+	font-weight: 600;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background 140ms ease, border-color 140ms ease, transform 140ms ease;
+}
+
+.sign-out-button:hover,
+.secondary-action:hover {
+	border-color: #b6d2cb;
+	background: #f7fbf9;
+}
+
+.sign-out-button .material-icons,
+.primary-action .material-icons,
+.secondary-action .material-icons {
+	font-size: 18px;
+}
+
+.workspace-panel {
+	position: relative;
+	display: flex;
+	min-height: 270px;
+	align-items: center;
+	justify-content: space-between;
+	gap: 32px;
+	overflow: hidden;
+	padding: 40px;
+	border-radius: 8px;
+	background: #193b36;
+	color: #ffffff;
+}
+
+.workspace-panel::after {
+	position: absolute;
+	top: -110px;
+	right: 12%;
+	width: 330px;
+	height: 500px;
+	border: 1px solid rgba(202, 232, 224, 0.13);
+	border-radius: 50%;
+	content: '';
+	transform: rotate(38deg);
+	pointer-events: none;
+}
+
+.panel-copy,
+.panel-actions {
+	position: relative;
+	z-index: 1;
+}
+
+.panel-kicker {
+	color: #8bd1c4;
+}
+
+.panel-copy h2 {
+	max-width: 500px;
+	margin: 12px 0 0;
+	font-size: 32px;
+	font-weight: 600;
+	line-height: 1.18;
+}
+
+.panel-copy p {
+	max-width: 430px;
+	margin: 12px 0 0;
+	color: #c2d6d1;
+	font-size: 14px;
+	line-height: 1.65;
+}
+
+.panel-actions {
+	display: flex;
+	align-items: flex-start;
+	flex-direction: column;
+	gap: 10px;
+	flex-shrink: 0;
+}
+
+.primary-action {
+	border-color: #8bd1c4;
+	background: #8bd1c4;
+	color: #15342f;
+}
+
+.primary-action:hover {
+	transform: translateY(-1px);
+	background: #a3ded3;
+}
+
+.secondary-action {
+	border-color: rgba(255, 255, 255, 0.26);
+	background: rgba(255, 255, 255, 0.06);
+	color: #ffffff;
+}
+
+.secondary-action:hover {
+	border-color: rgba(255, 255, 255, 0.45);
+	background: rgba(255, 255, 255, 0.12);
+}
+
+.panel-index {
+	position: absolute;
+	right: 38px;
+	bottom: -34px;
+	color: rgba(255, 255, 255, 0.055);
+	font-size: 168px;
+	font-weight: 700;
+	line-height: 1;
+	pointer-events: none;
+}
+
+.quick-links {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 14px;
+	margin-top: 18px;
+}
+
+.shortcut {
+	display: flex;
+	min-width: 0;
+	align-items: center;
+	gap: 14px;
+	padding: 18px;
+	border: 1px solid var(--app-border);
+	border-radius: 6px;
+	background: var(--app-surface);
+	color: var(--app-ink);
+	text-decoration: none;
+	transition: border-color 140ms ease, transform 140ms ease, box-shadow 140ms ease;
+}
+
+.shortcut:hover {
+	transform: translateY(-2px);
+	border-color: #b6d2cb;
+	box-shadow: var(--app-shadow);
+}
+
+.shortcut-icon {
+	display: grid;
+	width: 42px;
+	height: 42px;
+	flex: 0 0 auto;
+	place-items: center;
+	border-radius: 6px;
+	background: var(--app-primary-soft);
+	color: var(--app-primary);
+	font-size: 21px;
+}
+
+.shortcut-icon.accent {
+	background: #fbece7;
+	color: var(--app-accent);
+}
+
+.shortcut-copy {
+	display: flex;
+	min-width: 0;
+	flex: 1;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.shortcut-copy strong {
+	font-size: 14px;
+}
+
+.shortcut-copy span {
+	color: var(--app-muted);
+	font-size: 12px;
+	overflow-wrap: anywhere;
+}
+
+.shortcut-arrow {
+	color: #82948f;
+	font-size: 18px;
+	transition: transform 140ms ease;
+}
+
+.shortcut:hover .shortcut-arrow {
+	transform: translateX(3px);
+	color: var(--app-primary);
+}
+
+@media (max-width: 680px) {
+	.page-heading {
+		align-items: flex-start;
+		flex-direction: column;
+	}
+
+	.workspace-panel {
+		align-items: flex-start;
+		flex-direction: column;
+		padding: 28px 24px;
+	}
+
+	.panel-copy h2 {
+		font-size: 27px;
+	}
+
+	.panel-actions {
+		align-items: stretch;
+		width: 100%;
+	}
+
+	.quick-links {
+		grid-template-columns: 1fr;
+	}
+}

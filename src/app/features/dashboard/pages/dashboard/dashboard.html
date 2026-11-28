@@ -1,0 +1,53 @@
+<section class="dashboard-page">
+	<header class="page-heading">
+		<div>
+			<span class="eyebrow">WORKSPACE OVERVIEW</span>
+			<h1>Your work, in focus.</h1>
+			<p>Pick up a project or start organizing the next one.</p>
+		</div>
+
+		<button class="sign-out-button" type="button" (click)="logout()">
+			<span class="material-icons" aria-hidden="true">logout</span>
+			Sign out
+		</button>
+	</header>
+
+	<section class="workspace-panel" aria-labelledby="workspace-title">
+		<div class="panel-copy">
+			<span class="panel-kicker">PROJECT WORKSPACE</span>
+			<h2 id="workspace-title">Make progress visible.</h2>
+			<p>Keep plans, tasks, and team updates together in one place.</p>
+		</div>
+		<div class="panel-actions">
+			<a class="primary-action" routerLink="/projects">
+				Browse projects
+				<span class="material-icons" aria-hidden="true">arrow_forward</span>
+			</a>
+			<a class="secondary-action" routerLink="/projects/create">
+				<span class="material-icons" aria-hidden="true">add</span>
+				New project
+			</a>
+		</div>
+		<span class="panel-index" aria-hidden="true">01</span>
+	</section>
+
+	<section class="quick-links" aria-label="Workspace shortcuts">
+		<a class="shortcut" routerLink="/projects">
+			<span class="shortcut-icon material-icons" aria-hidden="true">workspaces</span>
+			<span class="shortcut-copy">
+				<strong>Projects</strong>
+				<span>Open your team workspaces</span>
+			</span>
+			<span class="material-icons shortcut-arrow" aria-hidden="true">arrow_forward</span>
+		</a>
+
+		<a class="shortcut" routerLink="/projects/create">
+			<span class="shortcut-icon accent material-icons" aria-hidden="true">add_box</span>
+			<span class="shortcut-copy">
+				<strong>Create a project</strong>
+				<span>Set up a new workspace</span>
+			</span>
+			<span class="material-icons shortcut-arrow" aria-hidden="true">arrow_forward</span>
+		</a>
+	</section>
+</section>

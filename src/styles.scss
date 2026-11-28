@@ -1,0 +1,98 @@
+// Include theming for Angular Material with `mat.theme()`.
+// This Sass mixin will define CSS variables that are used for styling Angular Material
+// components according to the Material 3 design spec.
+// Learn more about theming and how to use it for your application's
+// custom components at https://material.angular.dev/guide/theming
+@use '@angular/material' as mat;
+
+html {
+  height: 100%;
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$cyan-palette,
+        tertiary: mat.$orange-palette,
+      ),
+      typography: 'DM Sans',
+      density: 0,
+    )
+  );
+
+  --app-canvas: #f3f7f5;
+  --app-surface: #ffffff;
+  --app-ink: #19332f;
+  --app-muted: #60736e;
+  --app-primary: #087e75;
+  --app-primary-strong: #06665f;
+  --app-primary-soft: #e4f2ef;
+  --app-accent: #d66b4f;
+  --app-border: #dce7e3;
+  --app-shadow: 0 10px 28px rgba(25, 51, 47, 0.07);
+}
+
+body {
+  color-scheme: light;
+  margin: 0;
+  height: 100%;
+  background-color: var(--app-canvas);
+  background-image:
+    linear-gradient(rgba(8, 126, 117, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(8, 126, 117, 0.025) 1px, transparent 1px);
+  background-size: 30px 30px;
+  color: var(--app-ink);
+  font-family: 'DM Sans', 'Segoe UI', sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(8, 126, 117, 0.32);
+  outline-offset: 3px;
+}
+
+.sidebar .mat-mdc-list-item .mdc-list-item__primary-text {
+  color: #bdcfca;
+}
+
+.sidebar .mat-mdc-list-item:hover .mdc-list-item__primary-text,
+.sidebar .mat-mdc-list-item.active .mdc-list-item__primary-text {
+  color: #ffffff;
+}
+
+::selection {
+  background: #c9e6df;
+  color: var(--app-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+/* You can add global styles to this file, and also import other style files */

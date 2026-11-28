@@ -1,0 +1,70 @@
+<div class="login-container">
+    <div class="login-shell">
+        <aside class="login-aside">
+            <a class="brand" routerLink="/login" aria-label="WorkFlowX sign in">
+                <span class="brand-mark" aria-hidden="true">W</span>
+                <span>WorkFlow<span class="brand-accent">X</span></span>
+            </a>
+            <div class="aside-message">
+                <span class="aside-kicker">TEAM WORKSPACE</span>
+                <h1>Make good work move forward.</h1>
+                <p>Bring projects, tasks, and people into one clear view.</p>
+            </div>
+            <span class="aside-index" aria-hidden="true">WX</span>
+        </aside>
+
+        <main class="login-main">
+            <section class="login-card" aria-labelledby="login-title">
+                <div class="login-heading">
+                    <span class="login-eyebrow">WELCOME BACK</span>
+                    <h2 id="login-title">Sign in</h2>
+                    <p>Enter your account details to continue.</p>
+                </div>
+
+                <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+                    <div class="form-field">
+                        <label for="email">Email address</label>
+                        <input
+                            id="email"
+                            type="email"
+                            formControlName="email"
+                            placeholder="you@company.com"
+                            autocomplete="username"
+                            [attr.aria-invalid]="loginForm.controls.email.touched && loginForm.controls.email.invalid">
+                        @if (loginForm.controls.email.touched && loginForm.controls.email.invalid) {
+                            <small>Enter a valid email address.</small>
+                        }
+                    </div>
+
+                    <div class="form-field">
+                        <label for="password">Password</label>
+                        <input
+                            id="password"
+                            type="password"
+                            formControlName="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            [attr.aria-invalid]="loginForm.controls.password.touched && loginForm.controls.password.invalid">
+                        @if (loginForm.controls.password.touched && loginForm.controls.password.invalid) {
+                            <small>Password is required.</small>
+                        }
+                    </div>
+
+                    @if (errorMessage) {
+                        <div class="error" role="alert">{{ errorMessage }}</div>
+                    }
+
+                    <button class="submit-button" type="submit" [disabled]="isLoading">
+                        {{ isLoading ? 'Signing in...' : 'Sign in' }}
+                        <span class="material-icons" aria-hidden="true">arrow_forward</span>
+                    </button>
+                    <div class="auth-divider"><span>OR</span></div>
+                    <button class="identity-button" type="button" (click)="loginWithIdentityServer()">
+                        <span class="material-icons" aria-hidden="true">verified_user</span>
+                        Continue with IdentityServer
+                    </button>
+                </form>
+            </section>
+        </main>
+    </div>
+</div>

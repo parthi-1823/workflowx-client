@@ -1,0 +1,532 @@
+<div class="project-details-page">
+
+  <a routerLink="/projects" class="back-button">
+    <span aria-hidden="true">←</span>
+    Back to Projects
+  </a>
+
+  @if (loading()) {
+    <div class="loading-container">
+      <span class="loader"></span>
+      Loading project...
+    </div>
+  }
+
+  @if (!loading() && errorMessage()) {
+    <div class="error-message" role="alert">
+      <span>{{ errorMessage() }}</span>
+    </div>
+  }
+
+  @if (!loading() && project()) {
+
+    <!-- PROJECT HEADER -->
+    <section class="project-header">
+      <div class="project-info">
+        <span class="section-eyebrow">PROJECT OVERVIEW</span>
+        <h1>{{ project()!.name }}</h1>
+        <p>{{ project()!.description || 'No project description available.' }}</p>
+      </div>
+
+      <span
+        class="project-status"
+        [class.active]="project()!.status === 'Active'"
+        [class.completed]="project()!.status === 'Completed'"
+        [class.cancelled]="project()!.status === 'Cancelled'">
+        <span class="status-dot"></span>
+        {{ project()!.status }}
+      </span>
+    </section>
+
+    <!-- PROJECT DASHBOARD -->
+    <section class="dashboard-section">
+
+      <div class="section-heading">
+        <div>
+          <span class="section-eyebrow">ANALYTICS</span>
+          <h2>Project Dashboard</h2>
+          @if (dashboard()) {
+            <p>
+              Task overview for
+              <strong>{{ dashboard()!.projectName }}</strong>
+            </p>
+          } @else {
+            <p>Monitor progress and track project performance.</p>
+          }
+        </div>
+      </div>
+
+      @if (dashboard(); as data) {
+
+        <div class="completion-card">
+          <div class="completion-info">
+            <div class="completion-icon" aria-hidden="true">↗</div>
+            <div>
+              <span class="completion-label">Overall completion</span>
+              <p>Project progress</p>
+            </div>
+          </div>
+
+          <strong class="completion-percentage">
+            {{ data.completionPercentage }}%
+          </strong>
+        </div>
+
+        <div class="progress-section">
+          <div class="progress-header">
+            <span>Completion progress</span>
+            <strong>{{ data.completionPercentage }}%</strong>
+          </div>
+
+          <div
+            class="progress-bar"
+            role="progressbar"
+            aria-label="Project completion"
+            [attr.aria-valuenow]="data.completionPercentage"
+            aria-valuemin="0"
+            aria-valuemax="100">
+            <div
+              class="progress-value"
+              [style.width.%]="data.completionPercentage">
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+
+          <article class="dashboard-card total-card">
+            <div class="dashboard-card-top">
+              <span class="dashboard-icon">▦</span>
+              <span class="dashboard-card-label">Total tasks</span>
+            </div>
+            <strong>{{ data.totalTasks }}</strong>
+            <span class="dashboard-card-caption">Tasks in this project</span>
+          </article>
+
+          <article class="dashboard-card completed-card">
+            <div class="dashboard-card-top">
+              <span class="dashboard-icon">✓</span>
+              <span class="dashboard-card-label">Completed</span>
+            </div>
+            <strong>{{ data.completedTasks }}</strong>
+            <span class="dashboard-card-caption">Successfully finished</span>
+          </article>
+
+          <article class="dashboard-card pending-card">
+            <div class="dashboard-card-top">
+              <span class="dashboard-icon">◷</span>
+              <span class="dashboard-card-label">Pending</span>
+            </div>
+            <strong>{{ data.pendingTasks }}</strong>
+            <span class="dashboard-card-caption">Waiting to start</span>
+          </article>
+
+          <article class="dashboard-card progress-card">
+            <div class="dashboard-card-top">
+              <span class="dashboard-icon">↗</span>
+              <span class="dashboard-card-label">In progress</span>
+            </div>
+            <strong>{{ data.inProgressTasks }}</strong>
+            <span class="dashboard-card-caption">Currently being worked on</span>
+          </article>
+
+          <article class="dashboard-card review-card">
+            <div class="dashboard-card-top">
+              <span class="dashboard-icon">◉</span>
+              <span class="dashboard-card-label">In review</span>
+            </div>
+            <strong>{{ data.inReviewTasks }}</strong>
+            <span class="dashboard-card-caption">Awaiting review</span>
+          </article>
+
+          <article class="dashboard-card blocked-card">
+            <div class="dashboard-card-top">
+              <span class="dashboard-icon">!</span>
+              <span class="dashboard-card-label">Blocked</span>
+            </div>
+            <strong>{{ data.blockedTasks }}</strong>
+            <span class="dashboard-card-caption">Needs attention</span>
+          </article>
+
+          <article class="dashboard-card overdue-card">
+            <div class="dashboard-card-top">
+              <span class="dashboard-icon">⌛</span>
+              <span class="dashboard-card-label">Overdue</span>
+            </div>
+            <strong>{{ data.overDueTasks }}</strong>
+            <span class="dashboard-card-caption">Past their due date</span>
+          </article>
+
+        </div>
+      } @else {
+        <div class="empty-content">
+          Dashboard data is not available.
+        </div>
+      }
+
+    </section>
+
+    <!-- PROJECT MEMBERS -->
+    <section class="content-section">
+
+      <div class="section-heading">
+        <div>
+          <span class="section-eyebrow">COLLABORATION</span>
+          <h2>Project Members</h2>
+          <p>Manage project members and their roles.</p>
+        </div>
+      </div>
+
+      @if (membersLoading()) {
+        <div class="empty-content">
+          Loading project members...
+        </div>
+      } @else if (membersErrorMessage()) {
+        <div class="error-message" role="alert">
+          {{ membersErrorMessage() }}
+        </div>
+      } @else {
+        <div class="empty-content">
+          <div class="empty-icon" aria-hidden="true">♙</div>
+          <strong>Member management coming soon</strong>
+          <p>Project member management has not been connected yet.</p>
+        </div>
+      }
+
+    </section>
+
+    <!-- PROJECT TASKS -->
+    <section class="content-section">
+
+      <div class="section-heading task-section-heading">
+        <div>
+          <span class="section-eyebrow">EXECUTION</span>
+          <h2>Project Tasks</h2>
+          <p>Manage tasks, update priorities, and track progress.</p>
+        </div>
+
+        <div class="task-section-actions">
+          <div class="view-toggle" role="group" aria-label="Task view">
+            <a
+              class="view-toggle-button active"
+              aria-current="page"
+              [routerLink]="['/projects', project()!.id]">
+              <span aria-hidden="true">☷</span>
+              List
+            </a>
+            <a
+              class="view-toggle-button"
+              [routerLink]="['/projects', project()!.id, 'board']">
+              <span aria-hidden="true">▦</span>
+              Board
+            </a>
+          </div>
+
+          <a
+            class="create-task-button"
+            [routerLink]="['/projects', project()!.id, 'tasks', 'create']">
+            <span aria-hidden="true">+</span>
+            Create Task
+          </a>
+        </div>
+      </div>
+
+      <!-- TASK FILTERS -->
+      <div class="task-filters">
+
+        <div class="filter-search">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input
+            #taskSearchInput
+            type="search"
+            placeholder="Search tasks..."
+            aria-label="Search tasks"
+            [value]="taskSearch()"
+            (input)="onTaskSearchChange(taskSearchInput.value)" />
+        </div>
+
+        <select
+          aria-label="Filter tasks by status"
+          [value]="taskStatus()"
+          (change)="onTaskStatusChange($any($event.target).value)">
+          <option value="">All statuses</option>
+          <option value="Todo">To Do</option>
+          <option value="InProgress">In Progress</option>
+          <option value="InReview">In Review</option>
+          <option value="Done">Done</option>
+          <option value="Blocked">Blocked</option>
+        </select>
+
+        <select
+          aria-label="Filter tasks by priority"
+          [value]="taskPriority()"
+          (change)="onTaskPriorityChange($any($event.target).value)">
+          <option value="">All priorities</option>
+          <option value="Low">Low</option>
+          <option value="Medium">Medium</option>
+          <option value="High">High</option>
+          <option value="Critical">Critical</option>
+        </select>
+
+        <select
+          aria-label="Sort tasks by"
+          [value]="taskSortBy()"
+          (change)="onTaskSortByChange($any($event.target).value)">
+          <option value="title">Sort: Title</option>
+          <option value="dueDate">Sort: Due date</option>
+          <option value="priority">Sort: Priority</option>
+          <option value="status">Sort: Status</option>
+        </select>
+
+        <select
+          aria-label="Sort direction"
+          [value]="taskSortOrder()"
+          (change)="onTaskSortOrderChange($any($event.target).value)">
+          <option value="asc">Ascending</option>
+          <option value="desc">Descending</option>
+        </select>
+
+      </div>
+
+      <!-- UPDATE FEEDBACK -->
+      @if (taskUpdateError()) {
+        <div class="error-message" role="alert">
+          <span>{{ taskUpdateError() }}</span>
+          <button
+            type="button"
+            class="text-button"
+            (click)="taskUpdateError.set('')">
+            Dismiss
+          </button>
+        </div>
+      }
+
+      @if (tasksLoading()) {
+        <div class="empty-content loading-content">
+          <span class="loader"></span>
+          Loading tasks...
+        </div>
+      }
+
+      @if (!tasksLoading() && taskserrorMessage()) {
+        <div class="error-message" role="alert">
+          <span>{{ taskserrorMessage() }}</span>
+          <button
+            type="button"
+            class="retry-button"
+            (click)="loadTasks()">
+            Retry
+          </button>
+        </div>
+      }
+
+      @if (
+        !tasksLoading() &&
+        !taskserrorMessage() &&
+        tasks().length === 0
+      ) {
+        <div class="empty-content">
+          <div class="empty-icon" aria-hidden="true">▦</div>
+          <strong>No tasks found</strong>
+          <p>No tasks match your current search or filters.</p>
+        </div>
+      }
+
+      @if (
+        !tasksLoading() &&
+        !taskserrorMessage() &&
+        tasks().length > 0
+      ) {
+
+        <div class="task-list">
+
+          @for (task of tasks(); track task.id) {
+
+            <article class="task-card">
+
+              <!-- TASK HEADER -->
+              <div class="task-card-header">
+
+                <div class="task-main-info">
+                  <h3>{{ task.title }}</h3>
+                  <p>
+                    {{ task.description || 'No description provided.' }}
+                  </p>
+                </div>
+
+                <div class="inline-task-field task-status-field">
+                  <label [for]="'status-' + task.id">Status</label>
+
+                  <select
+                    class="task-status-select"
+                    [id]="'status-' + task.id"
+                    [value]="task.status"
+                    [disabled]="updatingTaskId() === task.id"
+                    [attr.aria-busy]="updatingTaskId() === task.id"
+                    (change)="updateTaskStatus(task, $any($event.target).value)">
+
+                    <option value="Todo">To Do</option>
+                    <option value="InProgress">In Progress</option>
+                    <option value="InReview">In Review</option>
+                    <option value="Done">Done</option>
+                    <option value="Blocked">Blocked</option>
+                  </select>
+                </div>
+
+              </div>
+
+              <!-- TASK METADATA -->
+              <div class="task-meta">
+
+                <div class="inline-task-field">
+                  <label [for]="'priority-' + task.id">Priority</label>
+
+                  <select
+                    class="task-priority-select"
+                    [id]="'priority-' + task.id"
+                    [class.low]="task.priority === 'Low'"
+                    [class.medium]="task.priority === 'Medium'"
+                    [class.high]="task.priority === 'High'"
+                    [class.critical]="task.priority === 'Critical'"
+                    [value]="task.priority"
+                    [disabled]="updatingTaskId() === task.id"
+                    (change)="updateTaskPriority(task, $any($event.target).value)">
+
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
+                    <option value="Critical">Critical</option>
+                  </select>
+                </div>
+
+                <div class="task-meta-item">
+                  <span class="meta-label">Due date</span>
+                  <strong>
+                    @if (task.dueDate) {
+                      {{ task.dueDate | date:'mediumDate' }}
+                    } @else {
+                      No due date
+                    }
+                  </strong>
+                </div>
+
+                <div class="task-meta-item">
+                  <span class="meta-label">Estimated</span>
+                  <strong>{{ task.estimatedHours }} hrs</strong>
+                </div>
+
+                <div class="task-meta-item">
+                  <span class="meta-label">Actual</span>
+                  <strong>{{ task.actualHours }} hrs</strong>
+                </div>
+
+              </div>
+
+              <!-- UPDATE INDICATOR -->
+              @if (updatingTaskId() === task.id) {
+                <div class="task-update-indicator" role="status">
+                  <span class="loader loader-small"></span>
+                  Saving task changes...
+                </div>
+              }
+
+              <!-- TASK FOOTER -->
+              <div class="task-footer">
+
+                <span
+                  class="assignment-label"
+                  [class.assigned]="!!task.assignedUserId">
+                  <span class="assignment-dot"></span>
+                  {{ task.assignedUserId ? 'Assigned' : 'Unassigned' }}
+                </span>
+
+                <a
+                  class="view-task-button"
+                  [routerLink]="[
+                    '/projects',
+                    project()!.id,
+                    'tasks',
+                    task.id
+                  ]">
+                  View Task
+                  <span aria-hidden="true">→</span>
+                </a>
+
+              </div>
+
+            </article>
+
+          }
+
+        </div>
+
+        <!-- TASK PAGINATION -->
+        <div class="task-pagination">
+
+          <div class="page-size-control">
+            <label for="taskPageSize">Tasks per page</label>
+
+            <select
+              id="taskPageSize"
+              [value]="taskPageSize()"
+              (change)="onTaskPageSizeChange($any($event.target).value)">
+              <option value="5">5</option>
+              <option value="10">10</option>
+              <option value="20">20</option>
+              <option value="50">50</option>
+            </select>
+          </div>
+
+          <span class="pagination-summary">
+            {{ taskTotalRecords() }} tasks
+            <span class="pagination-separator">·</span>
+            Page {{ taskPageNumber() }} of {{ taskTotalpages() }}
+          </span>
+
+          <div class="pagination-buttons">
+            <button
+              type="button"
+              [disabled]="taskPageNumber() <= 1 || tasksLoading()"
+              (click)="previousTaskPage()">
+              ← Previous
+            </button>
+
+            <button
+              type="button"
+              [disabled]="
+                taskPageNumber() >= taskTotalpages() ||
+                tasksLoading()
+              "
+              (click)="nextTaskPage()">
+              Next →
+            </button>
+          </div>
+
+        </div>
+
+      }
+
+    </section>
+
+    <!-- PROJECT ACTIVITIES -->
+    <section class="content-section">
+
+      <div class="section-heading">
+        <div>
+          <span class="section-eyebrow">HISTORY</span>
+          <h2>Project Activities</h2>
+          <p>Recent activities and changes in this project.</p>
+        </div>
+      </div>
+
+      <div class="empty-content">
+        <div class="empty-icon" aria-hidden="true">◷</div>
+        <strong>Activity timeline coming soon</strong>
+        <p>Project activity history has not been connected yet.</p>
+      </div>
+
+    </section>
+
+  }
+
+</div>
